@@ -8,7 +8,6 @@ const rows = [{ title: 'Charlie' }, { title: 'Alice' }, { title: 'Bob' }];
 
 function firstDataCell() {
   const rowEls = screen.getAllByRole('row');
-  // row 0 is the header row; row 1 is the first data row.
   return rowEls[1].querySelector('td')!;
 }
 

@@ -25,13 +25,6 @@ const numeric = z.union([z.number(), z.string()]).transform((v) => {
   return Number.isFinite(n) ? n : 0;
 });
 
-/**
- * LinkedIn's analytics export uses one fixed layout (sheet order + row/column shape) across
- * every locale it ships translated strings for — only the labels change, never the structure.
- * So instead of matching sheet/row names in English, we read by position and only fall back to
- * light regex for the two genuinely language-variant bits: dates (see lib/dates.ts) and
- * percentages ("< 1%" vs "menos de 1%" vs "moins de 1 %"...).
- */
 function sheetRowsAt(wb: XLSX.WorkBook, index: number): unknown[][] {
   const name = wb.SheetNames[index];
   const sheet = name ? wb.Sheets[name] : undefined;

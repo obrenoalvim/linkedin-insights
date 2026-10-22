@@ -5,7 +5,6 @@ import type { DailyPoint, TopPost } from './linkedin-export';
 describe('computeWeekdayPerformance', () => {
   it('buckets impressions/engagements by weekday, Monday first', () => {
     const engagement: DailyPoint[] = [
-      // 2025-07-21 is a Monday
       { date: '2025-07-21T00:00:00', impressions: 100, engagements: 10 },
       { date: '2025-07-28T00:00:00', impressions: 200, engagements: 30 },
     ];

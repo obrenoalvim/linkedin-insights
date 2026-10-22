@@ -1,10 +1,5 @@
 import type { TopPost } from './linkedin-export';
 
-/**
- * LinkedIn post URLs encode the hashtags used in the post between the author
- * slug and "-share-", joined by hyphens (e.g. ".../obrenoalvim_websecurity-csrf-share-123").
- * This is the only per-post "topic" signal the export gives us — there's no post text/body.
- */
 export function extractHashtags(url: string): string[] {
   const match = url.match(/\/posts\/[^/]*?_(.+)-share-/);
   if (!match) return [];

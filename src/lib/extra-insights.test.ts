@@ -33,7 +33,6 @@ describe('computeMomentum', () => {
   });
 
   it('compares the last window against the previous window', () => {
-    // first 7 days at 100 impressions, last 7 days at 200
     const points = [...daysOfImpressions(7, () => 100), ...daysOfImpressions(7, () => 200)].map(
       (p, i) => ({ ...p, date: new Date(2025, 0, i + 1).toISOString() }),
     );
