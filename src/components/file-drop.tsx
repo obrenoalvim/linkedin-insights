@@ -44,9 +44,9 @@ export function FileDrop({ onFile, busy }: { onFile: (file: File) => void; busy?
       </div>
 
       <div className="space-y-1.5">
-        <p className="font-display text-foreground text-xl font-medium">
+        <h1 className="font-display text-foreground text-xl font-medium">
           {busy ? 'Lendo sua planilha…' : 'Solte o export do LinkedIn aqui'}
-        </p>
+        </h1>
         <p className="text-muted-foreground mx-auto max-w-sm text-sm">
           Arquivo <span className="font-mono">AggregateAnalytics_*.xlsx</span>, baixado em{' '}
           <em>Seu perfil → Analytics de conteúdo → Exportar</em>. Tudo é processado no seu

@@ -25,8 +25,8 @@ describe('formatCompact', () => {
 
 describe('formatPercent', () => {
   it('formats with the given digit precision', () => {
-    expect(formatPercent(12.345, 2)).toBe('12.35%');
-    expect(formatPercent(12.345)).toBe('12.3%');
+    expect(formatPercent(12.345, 2)).toBe('12,35%');
+    expect(formatPercent(12.345)).toBe('12,3%');
   });
 
   it('returns an em dash for null/undefined/NaN', () => {

@@ -119,7 +119,7 @@ export function WeekdayChart({
       </div>
 
       <p className="text-muted-foreground text-xs">
-        O export do LinkedIn traz só a data de publicação, sem horário — por isso dá pra saber o
+        O export do LinkedIn traz só a data de publicação, sem horário. Por isso dá pra saber o
         melhor dia da semana, mas não o melhor horário do dia.
       </p>
     </div>

@@ -16,7 +16,7 @@ export function formatCompact(n: number | null | undefined) {
 
 export function formatPercent(n: number | null | undefined, digits = 1) {
   if (n === null || n === undefined || Number.isNaN(n)) return '—';
-  return `${n.toFixed(digits)}%`;
+  return `${n.toFixed(digits).replace('.', ',')}%`;
 }
 
 export function formatDateShort(date: string | Date) {

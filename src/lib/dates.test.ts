@@ -10,6 +10,11 @@ describe('detectDateOrder', () => {
     expect(detectDateOrder(['24/07/2025', '01/05/2025'])).toBe('DMY');
   });
 
+  it('picks the order that keeps a short period together when every number fits a month', () => {
+    expect(detectDateOrder(['12/1/2026', '12/2/2026', '12/3/2026'])).toBe('MDY');
+    expect(detectDateOrder(['01/12/2026', '02/12/2026', '03/12/2026'])).toBe('DMY');
+  });
+
   it('defaults to DMY when nothing disambiguates', () => {
     expect(detectDateOrder(['01/02/2025', '03/04/2025'])).toBe('DMY');
   });
