@@ -9,12 +9,19 @@ describe('extractHashtags', () => {
     ).toEqual(['websecurity', 'csrf']);
   });
 
+  it.each(['share', 'activity', 'ugcPost'])('reads tags from a -%s- link', (kind) => {
+    expect(extractHashtags(`https://linkedin.com/posts/user_ai-react-${kind}-123-AbCd`)).toEqual([
+      'ai',
+      'react',
+    ]);
+  });
+
   it('drops purely numeric segments and single-character segments', () => {
     expect(extractHashtags('https://linkedin.com/posts/user_ai-2026-a-share-1')).toEqual(['ai']);
   });
 
   it('returns an empty array when the URL does not match the pattern', () => {
-    expect(extractHashtags('https://linkedin.com/feed/update/urn:li:activity:1')).toEqual([]);
+    expect(extractHashtags('https://linkedin.com/feed/update/urn:li:activity:123')).toEqual([]);
   });
 });
 
