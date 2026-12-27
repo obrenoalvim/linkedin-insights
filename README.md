@@ -33,6 +33,9 @@ uploaded anywhere, and there's no backend at all.
 ## Features
 
 - **Overview stats**: impressions, reach, followers, engagement rate for the exported period.
+- **Period comparison**: open a second export to see how the four overview numbers changed. When
+  the periods differ in length, impressions and new followers are compared by daily average, and
+  reach is left out.
 - **Best day to post**: average engagement rate by weekday, compared against how often you
   actually post on each day.
 - **Momentum**: last 7 days vs. the previous 7, so you can tell if reach is trending up or down.
@@ -82,7 +85,7 @@ src/
   lib/
     linkedin-export.ts   # parses the 5 export sheets (position-based, locale-agnostic)
     dates.ts              # detects DD/MM vs MM/DD per file and normalizes to local ISO
-    weekday-insights.ts, topics.ts, extra-insights.ts
+    weekday-insights.ts, topics.ts, extra-insights.ts, compare.ts
     format.ts              # pt-BR number/date/percent formatting
   components/
     file-drop.tsx           # upload / drag-and-drop screen
@@ -122,8 +125,8 @@ src/
   "less than". A bare `YYYY-MM-DD` also gets an explicit local-time suffix, otherwise it parses
   as UTC midnight and rolls back a day in negative-UTC timezones (Brazil included).
 - **Topic extraction is a heuristic.** LinkedIn encodes a post's hashtags in its URL slug
-  (`.../author_tag-one-tag-two-share-123`); `topics.ts` splits on that, so it only sees hashtags
-  used on posts that made the Top Posts lists (max ~50 each), not your full post history.
+  (`.../author_tag-one-tag-two-share-123`, or `-activity-` and `-ugcPost-` before the number);
+  `topics.ts` splits on that, so it only sees hashtags used on posts that made the Top Posts lists (max ~50 each), not your full post history.
 
 ---
 
