@@ -18,6 +18,8 @@ Best day to post, topics that perform, momentum and "double win" posts. Everythi
 
 [Features](#features) · [Getting started](#getting-started) · [Tech stack](#tech-stack) · [Design notes](#design-notes) · [FAQ](#faq)
 
+<img src=".github/social-preview.png" alt="linkedin-insights: Your LinkedIn export, as a dashboard." width="860">
+
 </div>
 
 ---

@@ -18,6 +18,8 @@ Melhor dia para postar, temas que performam, momentum e posts "double win". Tudo
 
 [Funcionalidades](#funcionalidades) · [Como começar](#como-começar) · [Tecnologias](#tecnologias) · [Notas de design](#notas-de-design) · [Perguntas frequentes](#perguntas-frequentes)
 
+<img src=".github/social-preview.png" alt="linkedin-insights: Your LinkedIn export, as a dashboard." width="860">
+
 </div>
 
 ---
