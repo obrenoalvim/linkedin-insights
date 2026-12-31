@@ -2,6 +2,13 @@ export type DateOrder = 'DMY' | 'MDY';
 
 const DATE_RE = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/;
 
+function spanOf(rawDates: string[], order: DateOrder): number {
+  const times = rawDates
+    .map((s) => new Date(toIsoDate(s, order)).getTime())
+    .filter((t) => !Number.isNaN(t));
+  return times.length ? Math.max(...times) - Math.min(...times) : 0;
+}
+
 export function detectDateOrder(rawDates: string[]): DateOrder {
   let dmyVotes = 0;
   let mdyVotes = 0;
@@ -13,8 +20,9 @@ export function detectDateOrder(rawDates: string[]): DateOrder {
     if (a > 12) dmyVotes++;
     else if (b > 12) mdyVotes++;
   }
-  if (mdyVotes > dmyVotes) return 'MDY';
-  return 'DMY';
+  if (mdyVotes === dmyVotes)
+    return spanOf(rawDates, 'MDY') < spanOf(rawDates, 'DMY') ? 'MDY' : 'DMY';
+  return mdyVotes > dmyVotes ? 'MDY' : 'DMY';
 }
 
 export function toIsoDate(raw: string, order: DateOrder): string {

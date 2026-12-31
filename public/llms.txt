@@ -1,10 +1,8 @@
-# Sinal — Insights do LinkedIn
+# Sinal: insights do LinkedIn
 
-Painel local, 100% client-side (Vite + React 19), que le o export de "Analytics de conteudo"
-do LinkedIn (arquivo AggregateAnalytics_*.xlsx) direto no navegador via SheetJS e mostra
-impressoes, alcance, engajamento diario, crescimento de seguidores, posts em destaque e
-demografia da audiencia. Nenhum dado sai da maquina do usuario; nao ha backend.
+> Painel que roda inteiro no navegador, lê o export de "Analytics de conteúdo" do LinkedIn (arquivo AggregateAnalytics_*.xlsx) e mostra impressões, alcance, engajamento diário, crescimento de seguidores, posts em destaque e demografia da audiência. Nenhum dado sai da máquina do usuário e não há backend.
 
-## Pages
+## Páginas
 
-- /: dashboard unico — tela de upload quando vazio, insights apos carregar o arquivo.
+- [Painel](https://linkedin-insights-eight.vercel.app/): tela de envio quando vazio, insights depois de carregar o arquivo.
+- [Código e documentação](https://github.com/obrenoalvim/linkedin-insights): código aberto, com instruções de uso.

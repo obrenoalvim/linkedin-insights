@@ -33,6 +33,9 @@ para lugar nenhum, não existe back-end.
 ## Funcionalidades
 
 - **Estatísticas gerais**: impressões, alcance, seguidores, taxa de engajamento do período exportado.
+- **Comparação de períodos**: abra uma segunda exportação para ver quanto os quatro números do
+  topo mudaram. Quando os períodos têm tamanhos diferentes, impressões e novos seguidores são
+  comparados pela média diária, e o alcance fica de fora.
 - **Melhor dia para postar**: taxa média de engajamento por dia da semana, comparada com a
   frequência real de posts em cada dia.
 - **Momentum**: últimos 7 dias vs. os 7 anteriores, para saber se o alcance está subindo ou caindo.
@@ -82,7 +85,7 @@ src/
   lib/
     linkedin-export.ts   # parseia as 5 planilhas da exportação (por posição, agnóstico de idioma)
     dates.ts              # detecta DD/MM vs MM/DD por arquivo e normaliza para ISO local
-    weekday-insights.ts, topics.ts, extra-insights.ts
+    weekday-insights.ts, topics.ts, extra-insights.ts, compare.ts
     format.ts              # formatação de número/data/porcentagem pt-BR
   components/
     file-drop.tsx           # tela de upload / arrastar-e-soltar
@@ -125,8 +128,8 @@ src/
   horário local, senão ela é interpretada como UTC meia-noite e volta um dia em fusos negativos
   (Brasil incluso).
 - **Extração de tópicos é uma heurística.** O LinkedIn codifica as hashtags de um post no slug da
-  URL (`.../author_tag-um-tag-dois-share-123`); `topics.ts` faz o split nisso, então só enxerga
-  hashtags usadas em posts que entraram nas listas de Top Posts (máx. ~50 cada), não no seu
+  URL (`.../author_tag-um-tag-dois-share-123`, ou `-activity-` e `-ugcPost-` antes do número);
+  `topics.ts` faz o split nisso, então só enxerga hashtags usadas em posts que entraram nas listas de Top Posts (máx. ~50 cada), não no seu
   histórico completo de posts.
 
 ---

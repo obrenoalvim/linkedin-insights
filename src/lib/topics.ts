@@ -1,7 +1,7 @@
 import type { TopPost } from './linkedin-export';
 
 export function extractHashtags(url: string): string[] {
-  const match = url.match(/\/posts\/[^/]*?_(.+)-share-/);
+  const match = url.match(/\/posts\/[^/]*?_(.+)-(?:share|activity|ugcPost)-\d/);
   if (!match) return [];
   return match[1]
     .split('-')

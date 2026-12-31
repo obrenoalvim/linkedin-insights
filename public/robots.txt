@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linkedin-insights-eight.vercel.app/sitemap.xml

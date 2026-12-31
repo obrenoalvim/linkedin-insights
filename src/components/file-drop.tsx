@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { UploadCloud, FileSpreadsheet } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { Button } from './ui';
@@ -6,6 +6,18 @@ import { Button } from './ui';
 export function FileDrop({ onFile, busy }: { onFile: (file: File) => void; busy?: boolean }) {
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const keepPage = (e: globalThis.DragEvent) => {
+      if (e.dataTransfer?.types.includes('Files')) e.preventDefault();
+    };
+    window.addEventListener('dragover', keepPage);
+    window.addEventListener('drop', keepPage);
+    return () => {
+      window.removeEventListener('dragover', keepPage);
+      window.removeEventListener('drop', keepPage);
+    };
+  }, []);
 
   const handleDrop = useCallback(
     (e: DragEvent<HTMLDivElement>) => {
@@ -44,9 +56,9 @@ export function FileDrop({ onFile, busy }: { onFile: (file: File) => void; busy?
       </div>
 
       <div className="space-y-1.5">
-        <p className="font-display text-foreground text-xl font-medium">
+        <h1 className="font-display text-foreground text-xl font-medium">
           {busy ? 'Lendo sua planilha…' : 'Solte o export do LinkedIn aqui'}
-        </p>
+        </h1>
         <p className="text-muted-foreground mx-auto max-w-sm text-sm">
           Arquivo <span className="font-mono">AggregateAnalytics_*.xlsx</span>, baixado em{' '}
           <em>Seu perfil → Analytics de conteúdo → Exportar</em>. Tudo é processado no seu

@@ -76,8 +76,8 @@ export function ExtraInsights({
         {reachEfficiency !== null && (
           <InsightCard
             icon={Radar}
-            title={`${reachEfficiency.toFixed(1)}x impressões por seguidor`}
-            description="Cada seguidor equivale, em média, a esse tanto de impressões no período — acima de 1x indica alcance além da sua rede direta."
+            title={`${reachEfficiency.toFixed(1).replace('.', ',')}x impressões por seguidor`}
+            description="Cada seguidor equivale, em média, a esse tanto de impressões no período. Acima de 1x indica alcance além da sua rede direta."
           />
         )}
 
@@ -93,7 +93,7 @@ export function ExtraInsights({
       {overlapPosts.length > 0 && (
         <ChartCard
           title="Posts na dobradinha"
-          description={`${overlapPosts.length} post(s) que aparecem no Top por engajamento E no Top por impressões ao mesmo tempo — seu conteúdo mais completo`}
+          description={`${overlapPosts.length} post(s) que aparecem no Top por engajamento E no Top por impressões ao mesmo tempo: seu conteúdo mais completo`}
         >
           <div className="text-muted-foreground flex items-center gap-1.5 pb-3 text-xs">
             <Star className="size-3.5" />
