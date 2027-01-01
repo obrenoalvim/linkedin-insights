@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Percentages use a decimal comma, like every other number on the page.
 - Topics are read from post links with `-activity-` and `-ugcPost-`, not only `-share-`.
 - Dropping a file outside the box on the start screen no longer leaves the page.
+- The page opens without downloading the charts and the spreadsheet reader, which load when a file is chosen.
 
 ### Added
 
