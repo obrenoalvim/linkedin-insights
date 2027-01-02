@@ -39,3 +39,11 @@ export function extractTrailingDate(label: string): string | null {
   const m = label.match(/(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s*$/);
   return m ? m[1] : null;
 }
+
+export function formatDatesIn(text: string, order: DateOrder): string {
+  return text.replace(/(?<!\d)\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}(?!\d)/g, (raw) => {
+    const [datePart] = toIsoDate(raw, order).split('T');
+    const [y, m, d] = datePart.split('-');
+    return `${d}/${m}/${y}`;
+  });
+}

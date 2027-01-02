@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { detectDateOrder, toIsoDate, extractTrailingDate } from './dates';
+import { detectDateOrder, toIsoDate, extractTrailingDate, formatDatesIn } from './dates';
 
 describe('detectDateOrder', () => {
   it('detects MDY when some first component exceeds 12', () => {
@@ -49,5 +49,17 @@ describe('extractTrailingDate', () => {
 
   it('returns null when there is no trailing date', () => {
     expect(extractTrailingDate('Total followers')).toBeNull();
+  });
+});
+
+describe('formatDatesIn', () => {
+  it('rewrites every date in a range as DD/MM/YYYY using the given order', () => {
+    expect(formatDatesIn('4/1/2026 - 4/30/2026', 'MDY')).toBe('01/04/2026 - 30/04/2026');
+  });
+
+  it('keeps the rest of the text and numbers that are not dates', () => {
+    expect(formatDatesIn('Top 10 posts, 4/1/2026 - 4/30/2026', 'MDY')).toBe(
+      'Top 10 posts, 01/04/2026 - 30/04/2026',
+    );
   });
 });

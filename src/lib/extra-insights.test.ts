@@ -41,6 +41,17 @@ describe('computeMomentum', () => {
     expect(momentum.recentAvg).toBe(200);
     expect(momentum.deltaPct).toBe(100);
   });
+
+  it('has no percentage when the previous window had no impressions', () => {
+    const points = [...daysOfImpressions(7, () => 0), ...daysOfImpressions(7, () => 200)].map(
+      (p, i) => ({ ...p, date: new Date(2025, 0, i + 1).toISOString() }),
+    );
+    expect(computeMomentum(points)!.deltaPct).toBeNull();
+  });
+
+  it('keeps 0% when both windows had no impressions', () => {
+    expect(computeMomentum(daysOfImpressions(14, () => 0))!.deltaPct).toBe(0);
+  });
 });
 
 describe('computeOverlapPosts', () => {

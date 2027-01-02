@@ -47,6 +47,9 @@ export function ExtraInsights({
     [topByEngagement, topByImpressions],
   );
 
+  const risingMomentum = momentum !== null && (momentum.deltaPct === null || momentum.deltaPct > 2);
+  const fallingMomentum = momentum !== null && momentum.deltaPct !== null && momentum.deltaPct < -2;
+
   const overlapRows = overlapPosts.map((p) => ({
     date: formatDateShort(p.date),
     engagements: formatNumber(p.engagements),
@@ -59,17 +62,19 @@ export function ExtraInsights({
       <div className="grid gap-4 md:grid-cols-3">
         {momentum && (
           <InsightCard
-            icon={
-              momentum.deltaPct > 2 ? TrendingUp : momentum.deltaPct < -2 ? TrendingDown : Minus
-            }
+            icon={risingMomentum ? TrendingUp : fallingMomentum ? TrendingDown : Minus}
             title={
-              momentum.deltaPct > 2
+              risingMomentum
                 ? 'Impressões em alta'
-                : momentum.deltaPct < -2
+                : fallingMomentum
                   ? 'Impressões em queda'
                   : 'Impressões estáveis'
             }
-            description={`Média dos últimos 7 dias: ${formatNumber(Math.round(momentum.recentAvg))}/dia, contra ${formatNumber(Math.round(momentum.previousAvg))}/dia nos 7 dias anteriores (${momentum.deltaPct >= 0 ? '+' : ''}${momentum.deltaPct.toFixed(0)}%).`}
+            description={
+              momentum.deltaPct === null
+                ? `Média dos últimos 7 dias: ${formatNumber(Math.round(momentum.recentAvg))}/dia. Nos 7 dias anteriores não houve impressões.`
+                : `Média dos últimos 7 dias: ${formatNumber(Math.round(momentum.recentAvg))}/dia, contra ${formatNumber(Math.round(momentum.previousAvg))}/dia nos 7 dias anteriores (${momentum.deltaPct >= 0 ? '+' : ''}${momentum.deltaPct.toFixed(0)}%).`
+            }
           />
         )}
 
