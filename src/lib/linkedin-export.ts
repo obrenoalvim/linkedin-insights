@@ -1,6 +1,12 @@
 import * as XLSX from 'xlsx';
 import { z } from 'zod';
-import { detectDateOrder, toIsoDate, extractTrailingDate, type DateOrder } from './dates';
+import {
+  detectDateOrder,
+  toIsoDate,
+  extractTrailingDate,
+  formatDatesIn,
+  type DateOrder,
+} from './dates';
 
 export type DailyPoint = { date: string; impressions: number; engagements: number };
 export type FollowerPoint = { date: string; newFollowers: number };
@@ -38,10 +44,10 @@ function parsePercentage(raw: unknown): number {
   return Number(match[1].replace(',', '.')) || 0;
 }
 
-function parseDiscovery(wb: XLSX.WorkBook) {
+function parseDiscovery(wb: XLSX.WorkBook, order: DateOrder) {
   const rows = sheetRowsAt(wb, 0);
   return {
-    rangeLabel: rows[0]?.[1] != null ? String(rows[0][1]) : null,
+    rangeLabel: rows[0]?.[1] != null ? formatDatesIn(String(rows[0][1]), order) : null,
     impressions: rows[1]?.[1] != null ? numeric.parse(rows[1][1]) : null,
     membersReached: rows[2]?.[1] != null ? numeric.parse(rows[2][1]) : null,
   };
@@ -111,14 +117,20 @@ function parseDemographics(wb: XLSX.WorkBook): DemographicRow[] {
   return out;
 }
 
-export function parseLinkedInExport(buffer: ArrayBuffer): LinkedInExport {
-  const wb = XLSX.read(buffer, { type: 'array' });
+const NOT_LINKEDIN_EXPORT =
+  'Arquivo não reconhecido como export de analytics do LinkedIn (esperado 5 abas: Discovery, Engagement, Top Posts, Followers, Demographics).';
 
-  if (wb.SheetNames.length < 5) {
+export function parseLinkedInExport(buffer: ArrayBuffer): LinkedInExport {
+  let wb: XLSX.WorkBook;
+  try {
+    wb = XLSX.read(buffer, { type: 'array' });
+  } catch {
     throw new Error(
-      'Arquivo não reconhecido como export de analytics do LinkedIn (esperado 5 abas: Discovery, Engagement, Top Posts, Followers, Demographics).',
+      'Não foi possível ler esse arquivo. Baixe o export de novo no LinkedIn e tente outra vez.',
     );
   }
+
+  if (wb.SheetNames.length < 5) throw new Error(NOT_LINKEDIN_EXPORT);
 
   const rawDates = [
     ...sheetRowsAt(wb, 1)
@@ -130,7 +142,15 @@ export function parseLinkedInExport(buffer: ArrayBuffer): LinkedInExport {
   ].filter((d): d is string => typeof d === 'string');
   const order = detectDateOrder(rawDates);
 
-  const discovery = parseDiscovery(wb);
+  const hasValidDate = sheetRowsAt(wb, 1)
+    .slice(1)
+    .some((r) => {
+      const iso = toIsoDate(String(r[0]), order);
+      return /^\d{4}-\d{2}-\d{2}/.test(iso) && !Number.isNaN(new Date(iso).getTime());
+    });
+  if (!hasValidDate) throw new Error(NOT_LINKEDIN_EXPORT);
+
+  const discovery = parseDiscovery(wb, order);
   const followers = parseFollowers(wb, order);
   const topPosts = parseTopPosts(wb, order);
 

@@ -8,7 +8,7 @@ export function computeReachEfficiency(
   return totalImpressions / totalFollowers;
 }
 
-export type Momentum = { recentAvg: number; previousAvg: number; deltaPct: number };
+export type Momentum = { recentAvg: number; previousAvg: number; deltaPct: number | null };
 
 export function computeMomentum(engagement: DailyPoint[], windowDays = 7): Momentum | null {
   if (engagement.length < windowDays * 2) return null;
@@ -20,7 +20,9 @@ export function computeMomentum(engagement: DailyPoint[], windowDays = 7): Momen
   const avg = (arr: DailyPoint[]) => arr.reduce((s, d) => s + d.impressions, 0) / arr.length;
   const recentAvg = avg(recent);
   const previousAvg = avg(previous);
-  const deltaPct = previousAvg > 0 ? ((recentAvg - previousAvg) / previousAvg) * 100 : 0;
+  let deltaPct: number | null = 0;
+  if (previousAvg > 0) deltaPct = ((recentAvg - previousAvg) / previousAvg) * 100;
+  else if (recentAvg > 0) deltaPct = null;
   return { recentAvg, previousAvg, deltaPct };
 }
 

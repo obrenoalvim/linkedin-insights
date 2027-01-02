@@ -17,7 +17,10 @@ vi.mock('../lib/linkedin-export', async (importOriginal) => {
 
 const VALID_SHEETS = [
   [['Discovery'], ['Impressions', 1], ['Members reached', 1]],
-  [['Date', 'Impressions', 'Engagements']],
+  [
+    ['Date', 'Impressions', 'Engagements'],
+    ['24/07/2025', 1, 1],
+  ],
   [['Top posts'], [], ['h']],
   [['Total followers', 1], [], ['h']],
   [['h']],

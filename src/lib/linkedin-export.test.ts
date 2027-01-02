@@ -110,4 +110,70 @@ describe('parseLinkedInExport', () => {
     const buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
     expect(() => parseLinkedInExport(buf)).toThrow(/5 abas/);
   });
+
+  it('throws the read error for bytes that are not a spreadsheet', () => {
+    const full = new Uint8Array(fullExportBuffer());
+    const damaged = full.slice(0, Math.floor(full.length / 2)).buffer;
+    expect(() => parseLinkedInExport(damaged)).toThrow(
+      'Não foi possível ler esse arquivo. Baixe o export de novo no LinkedIn e tente outra vez.',
+    );
+  });
+
+  it('throws for five sheets when no engagement row has a valid date', () => {
+    const buf = buildWorkbook([
+      [['Discovery'], ['Impressions', 1], ['Members reached', 1]],
+      [
+        ['Date', 'Impressions', 'Engagements'],
+        ['Total', 100, 10],
+      ],
+      [['Top posts'], [], ['h']],
+      [['Total followers', 1], [], ['h']],
+      [['h']],
+    ]);
+    expect(() => parseLinkedInExport(buf)).toThrow(/5 abas/);
+  });
+
+  it.each([1, 100, '1', 'Produto 1'])('does not take %j in column A for a date', (cell) => {
+    const buf = buildWorkbook([
+      [['Discovery'], ['Impressions', 1], ['Members reached', 1]],
+      [
+        ['Date', 'Impressions', 'Engagements'],
+        [cell, 100, 10],
+      ],
+      [['Top posts'], [], ['h']],
+      [['Total followers', 1], [], ['h']],
+      [['h']],
+    ]);
+    expect(() => parseLinkedInExport(buf)).toThrow(/5 abas/);
+  });
+
+  it('opens an export whose days all have zero impressions', () => {
+    const buf = buildWorkbook([
+      [['Discovery'], ['Impressions', 0], ['Members reached', 0]],
+      [
+        ['Date', 'Impressions', 'Engagements'],
+        ['24/07/2025', 0, 0],
+      ],
+      [['Top posts'], [], ['h']],
+      [['Total followers', 1], [], ['h']],
+      [['h']],
+    ]);
+    expect(parseLinkedInExport(buf).engagement).toEqual([
+      { date: '2025-07-24T00:00:00', impressions: 0, engagements: 0 },
+    ]);
+  });
+
+  it('rewrites the range label dates as DD/MM/YYYY in the detected order', () => {
+    const buf = buildWorkbook([
+      [['Discovery', '4/1/2026 - 4/30/2026']],
+      [
+        ['Date', 'Impressions', 'Engagements'],
+        ['4/25/2026', 100, 10],
+      ],
+      [['Top posts'], [], ['h']],
+      [['Total followers', 1], [], ['h']],
+      [['h']],
+    ]);
+    expect(parseLinkedInExport(buf).rangeLabel).toBe('01/04/2026 - 30/04/2026');
+  });
 });
